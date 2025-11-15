@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人履歷 - 李愷瓅</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="all">
+        <div class="container header-content">
+            <div class="personal-info-left">
+                <img src="image/123.JPG" alt="大頭照" class="image">
+                <p class="name">李愷瓅</p>
+                <div class="social-icons">
+                    <a href="https://line.me/ti/p/yqO5uDF_bt">
+                        <img src="image/LINE_logo.svg.webp" alt="line" class="social-icon-img">
+                    </a>
+                    <a href="https://www.instagram.com/lik__kl?igsh=MW1qbDc3ZTJod2ZvYg%3D%3D&utm_source=qr">
+                        <img src="image/ig.jpg" alt="instagram" class="social-icon-img">
+                    </a>
+                    <a href="mailto:likaili0728@gmail.com">
+                        <img src="image/gmail.png" alt="gmail" class="social-icon-img">
+                    </a>
+                </div>
+            </div>
+
+            <div class="personal-info-right">
+                <h1>個人履歷表</h1>
+                <p class="slogan">有的勝利要靠寶劍和長矛</p>
+                <p class="slogan">有的勝利則是要靠紙筆和烏鴉</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="basic-info">
+        <div class="container">
+            <div class="section-box">個人基本資訊</div>
+            <div class="info-details">
+                <!-- strong是粗體 -->
+                <p><strong>生日:</strong> 2006/07/28</p> 
+                <p><strong>電話:</strong> 0909-924-503</p>
+                <p><strong>地址:</strong> 新北市新莊區中原路197號</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <div class="section-title">專業技能</div>
+
+            <div class="skill-cards">
+                <!-- 設定data-level 才找的到對應的高度 -->
+                <div class="skill-circle" data-level="85">Python</div>
+                <div class="skill-circle" data-level="70">JAVA</div>
+                <div class="skill-circle" data-level="60">HTML</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="self-introduction">
+        <div class="container">
+            <div class="section-box">自我介紹</div>
+            <p class="intro-content">
+                我的名字是李愷瓅，來自台灣新北市。我目前是中原大學資訊管理學系的學生。
+                我最初被資訊管理學系吸引，是出於我對程式設計的興趣，以及我深信程式是未來不可或缺的趨勢。進入大學後，我透過掌握 Java 和 Python
+                等語言，建立了紮實的程式設計基礎。除了編碼之外，我的課程還包括了必要的商業課程，例如會計學和企業概論。我深信這種結合技術與商業的技能組合，將對我的專業職業生涯產生巨大的價值。
+                在個性方面，我是一個外向且富有同理心的人。然而，我也很重視擁有安靜的獨處時間，以便在再次投入社交活動前充分充電。我相信這些特質在工作和學習中都是一種優勢，因為它們使我擅長團隊合作、能在需要時提供支持，並確保我獲得充分的休息，為重要任務做好萬全準備。
+            </p>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+            <div class="section-title">個人經歷 (點擊項目切換)</div>
+            <div class="experience-timeline">
+                <!-- onclick是用來觸發Javascript程式碼的(點擊後)  showProject這個函數是在<script>標籤中定義的，它負責執行切換內容的邏輯。
+                ('project1')是傳遞給 showProject 函數的參數或訊息 例如這個是告訴 showProject 函數：「請顯示 ID 為 project1 的那個內容。」
+                this 會將該按鈕元素本身傳遞給 JavaScript 的 showProject 函數。-->
+                <div class="timeline-item" onclick="showProject('project1',this)">
+                    <p>高中社團</p>
+                </div>
+                <div class="timeline-item" onclick="showProject('project2',this)">
+                    <p>打工經歷</p>
+                </div>
+                <div class="timeline-item" onclick="showProject('project3',this)">
+                    <p>大學進步獎</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <div class="section-title">介紹</div>
+            <!-- style="display: flex;"是讓第1個預設顯示，另外2個隱藏 -->
+            <div class="project-card" id="project1" style="display: flex;">
+                <div class="project-description">
+                    <h3>高中社團</h3>
+                    <p>因為喜歡玩桌遊和社團的氛圍，我接下了社團幹部，被分配的職位是活動長，一開始很害怕事情不能做好，但隨著一個個活動辦成，我變得很有自信，社交、領導、策劃等等能力都有所進步，不再擔心失敗，而是盡全力去做，那得到的就會是最好的結果。<br>(圖為四校春烤時幹部合照)</p>
+                </div>
+                <div class="project-image-box">
+                    <img src="image/club.JPG" alt="club">
+                </div>
+            </div>
+
+            <div class="project-card" id="project2" style="display: none;">
+                <div class="project-description">
+                    <h3>打工經歷</h3>
+                    <p>在準備升大學時，因為有著很長的暑假於是決定去打工看看，可以充實自己的社會經驗還可以賺到錢，我選擇的打工是在百貨公司的餐飲，我還記得當初每到吃飯時間，人潮總是絡繹不絕，身為內場的我就需要一直出餐，還好我都有扛下壓力，完成每一個任務，我也在打工的過程中認識了不少朋友。<br>(圖為當時打工的地點)</p>
+                </div>
+                <div class="project-image-box">
+                    <img src="image/work.JPG" alt="work">
+                </div>
+            </div>
+
+            <div class="project-card" id="project3" style="display: none;">
+                <div class="project-description">
+                    <h3>大學進步獎</h3>
+                    <p>在第二學期時，我和我的朋友發現有進步獎可以參與，我們就參加了，經過了一學期不懈的努力，彼此的互相敦促，我們成功的每個人都有進步，獲得了進步獎。<br>(圖為獲獎名單)</p>
+                </div>
+                <div class="project-image-box">
+                   <img src="image/win.png" alt="win">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 李愷瓅 版權所有</p>
+        </div>
+    </footer>
+
+    <!-- 用來點擊經歷項目，切換下方內容 -->
+    <script>
+        // 定義showproject函數 接受projectId(下方內容的ID), clickedElement(點擊項目)這兩個參數
+        function showProject(projectId, clickedElement) 
+        {
+            // 1. 隱藏所有卡片 選擇頁面上所有具有 .project-card 類別的元素，並將它們儲存在 projectCards中。
+            const projectCards = document.querySelectorAll('.project-card');
+            // 找出每個卡片把他們隱藏
+            projectCards.forEach(card => 
+            {
+                // 使用 display: none 來隱藏卡片
+                card.style.display = 'none';
+            });
+
+            // 2. 顯示目標卡片 透過傳入的 projectId (例如 'project1')，精確找到要顯示的那張卡片。
+            const targetCard = document.getElementById(projectId);
+            // 檢查目標卡片是否存在 如果有的話，就顯示出來
+            if (targetCard) 
+            {
+                // 使用 display: flex 來顯示卡片
+                targetCard.style.display = 'flex';
+            }
+
+            // 3. 切換 active 狀態 選擇頁面上所有經歷項目 (即 .timeline-item)。
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            //找出所有的經歷項目，並移除它們身上的 active 類別。這樣就能取消所有按鈕的選中狀態
+            timelineItems.forEach(item => 
+            {
+                item.classList.remove('active');
+            });
+            // 如果成功接收到被點擊的元素 (clickedElement)，就為它加上 active 類別，用來點擊後上色
+            if (clickedElement) {
+                clickedElement.classList.add('active');
+            }
+        }
+        // 用於設定頁面的初始狀態
+        // 確保在頁面上所有元素都已經被創建和準備就緒後，才執行花括號 {} 裡面的程式碼
+        document.addEventListener('DOMContentLoaded', () => 
+        {
+            // 找到第一個經歷項目，並模擬點擊它來初始化
+            const firstTimelineItem = document.querySelector('.timeline-item');
+            // 檢查是否找到了第一個經歷項目。
+            if (firstTimelineItem) 
+            {
+                // 呼叫 showProject 來初始化第一個作品和 active 狀態
+                showProject('project1', firstTimelineItem);
+            }
+        });
+    </script>
+</body>
+
+</html>

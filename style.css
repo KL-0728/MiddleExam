@@ -1,0 +1,391 @@
+body 
+{
+    font-family: "微軟正黑體", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container 
+{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 專業技能 */
+.section-title 
+{
+    display: inline-block;/* 讓寬度適應內容 */
+    padding: 5px 25px;
+    margin: 40px auto 30px auto;
+    border: 2px solid #333;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 基本資訊 自我介紹 */
+.section-box 
+{
+    padding: 20px 40px;
+    margin: 40px auto 30px auto;
+    border: 2px solid #333;
+    border-radius: 10px;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    max-width: 500px;
+    background-color: #fff;
+}
+
+/* header */
+.all 
+{
+    background-color: rgb(93, 64, 239);
+    padding: 30px 20px;
+    text-align: left;
+}
+
+/* Header的左右佈局 */
+.header-content 
+{
+    display: flex; /* 讓大頭照 姓名 / 標題 Slogan 水平並排 */
+    justify-content: space-between;
+    align-items: flex-start; /* 頂部對齊 */
+}
+
+/* 圖片 姓名 社群圖標 */
+.personal-info-left 
+{
+    display: flex; /* 並排 */
+    flex-direction: column;
+    align-items: center; /* 內部元素水平置中 */
+    width: 250px;
+    text-align: center;
+}
+
+.name 
+{
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* 標題 Slogan */
+.personal-info-right 
+{
+    flex-grow: 1; /* 佔據剩餘所有空間 */
+    padding-top: 25px;
+    text-align: right;
+}
+
+.all h1 
+{
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.all .slogan 
+{
+    font-size: 1.1em;
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+/* 大頭照 */
+.image 
+{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #333;
+}
+
+/* 社群圖標 */
+.social-icons 
+{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icon-img 
+{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: #fff;
+    padding: 3px;
+    transition: transform 0.3s ease;
+}
+
+.social-icon-img:hover 
+{
+    transform: scale(1.2);/* 滑鼠懸停放大 */
+}
+
+/* 專業技能 */
+.skills 
+{
+    text-align: center;
+}
+
+.skill-cards 
+{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 30px;
+}
+/* 基礎樣式與設定 */
+.skill-circle 
+{
+    width: 150px;
+    height: 150px;
+    border: 1px solid black;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+    color: black;
+    background-color: white;
+    /* 動畫所需設定 */
+    position: relative; 
+    z-index: 1; /* 確保文字在填充色上方 */
+    transition: all 0.4s ease-in-out;
+    overflow: hidden; /* 隱藏超出圓圈邊界的填充色 */
+}
+/* 百分比顯示 */
+.skill-circle::before
+{
+  content: attr(data-level)"%";/* 讀取 data-level 屬性並加上 '%' */
+  z-index: 2;/* 位於最上層 */
+  font-size: 20px;
+  font-weight: bold;
+  color: transparent;/* 預設為透明，等懸停時才顯示 */
+  transition: color 0.4s ease-in-out;
+}
+/* 懸停時，讓百分比數字顯示出來 */
+.skill-circle:hover::before
+{
+  color: black;
+}
+/* 熟練度填充色塊 */
+.skill-circle::after 
+{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgb(8, 8, 179); 
+    opacity: 0.6; /* 讓填充色微透明，增加層次感 */
+    z-index: -1; /* 放在文字下方 */
+    transition: height 0.8s ease; /* 填充高度的動畫效果 */
+}
+
+/* --- CSS 熟練度百分比設定 --- */
+
+/* 範例數值 */
+.skill-circle[data-level="85"]::after { height: 85%; }
+.skill-circle[data-level="70"]::after { height: 70%; }
+.skill-circle[data-level="60"]::after { height: 60%; }
+
+
+/* --- 懸停效果 --- */
+.skill-circle:hover 
+{
+    /* 讓圓圈在視覺上浮起、放大 */
+    transform: translateY(-5px) scale(1.05); 
+    color: black; 
+}
+
+/* 懸停時，讓填充色更飽和 */
+.skill-circle:hover::after 
+{
+    opacity: 0.8; 
+}
+
+/* 個人經歷 介紹 */
+.projects 
+{
+    padding-top: 30px;
+}
+
+.project-card 
+{
+    
+    display: flex; /* 描述 圖片並排 */
+    justify-content: space-between;
+    align-items: stretch; /* 讓兩欄高度一致 */
+    margin-bottom: 30px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    overflow: hidden; /* 確保內容不會溢出圓角 */
+    background-color: #fff;
+}
+
+.project-description 
+{
+    width: 65%;
+    padding: 25px;
+}
+
+.project-description h3 
+{
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.project-image-box 
+{
+    width: 35%;
+    min-height: 100px;
+    border-left: 1px solid #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.project-image-box img
+{
+    max-width: 100%; 
+    height: auto;
+    display: block;  /* 移除圖片底部可能出現的空白行 */
+    object-fit: cover; /* 確保圖片覆蓋容器 */
+    width: 100%; /* 強制圖片填滿整個圖片框寬度 */
+}
+
+/* 基本資訊 經歷 footer */
+.basic-info 
+{
+    text-align: center;
+}
+
+.info-details 
+{
+    padding: 10px 0;
+    text-align: center;
+    font-size: 20px;
+}
+
+.self-introduction 
+{
+    text-align: center;
+}
+
+.intro-content 
+{
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: left;
+    padding: 0 30px;
+}
+
+/* 經歷時間軸簡化樣式 */
+.experience-timeline 
+{
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 0;
+}
+
+.timeline-item 
+{
+    width: 25%;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    background-color: lightblue;
+    border-radius: 5px;
+    cursor: pointer;/* 讓經歷項目看起來像按鈕 */
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* 懸浮效果 */
+.timeline-item:hover 
+{
+    transform: translateY(-2px);
+    background-color: lightblue;
+}
+
+/* 顯示當前選中的經歷項目 (可選) */
+.timeline-item.active 
+{
+    border: 2px solid #333; 
+    background-color: #3939f4 !important; /* 覆蓋原始 lightblue */
+    color: white;
+    font-weight: bold;
+}
+
+/* 為了讓新的 timeline-item 內容更清晰，請調整原有的樣式 */
+/* 讓它有內距 */
+.timeline-item p 
+{
+    margin: 0;
+    line-height: 1.2;
+    padding: 15px;
+}
+
+
+footer 
+{
+    background-color: #0c0180;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 50px;
+    font-size: 15px;
+}
+
+/* 響應式調整 (讓手機瀏覽時排版不跑掉) */
+@media (max-width: 768px) 
+{
+    .header-content 
+    {
+        flex-direction: column; /* 手機上垂直堆疊 */
+        align-items: center;
+    }
+
+    .personal-info-left, .personal-info-right 
+    {
+        width: 100%;
+        text-align: center;
+    }
+
+    .personal-info-right 
+    {
+        padding-top: 30px;
+    }
+
+    .skill-cards 
+    {
+        flex-direction: column; /* 技能圓形垂直堆疊 */
+        gap: 20px;
+    }
+
+    .project-card 
+    {
+        flex-direction: column; /* 專案描述和圖片垂直堆疊 */
+    }
+
+    .project-description, .project-image-box 
+    {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #aaa;
+    }
+}
+/* 預設隱藏的作品卡片 */
+.project-card.hidden {
+    display: none !important; /* 強制隱藏 */
+}
